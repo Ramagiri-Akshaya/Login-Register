@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login Authentication</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      width: 300px;
+      text-align: center;
+    }
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      border: none;
+      background: #4CAF50;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    #securePage {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="authBox">
+    <h2>Register</h2>
+    <input type="text" id="regUser" placeholder="Enter Username">
+    <input type="password" id="regPass" placeholder="Enter Password">
+    <button onclick="register()">Register</button>
+
+    <h2>Login</h2>
+    <input type="text" id="loginUser" placeholder="Enter Username">
+    <input type="password" id="loginPass" placeholder="Enter Password">
+    <button onclick="login()">Login</button>
+  </div>
+
+  <div class="container" id="securePage">
+    <h2>Welcome to Secure Page 🔒</h2>
+    <p>You are logged in successfully.</p>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <script>
+    function register() {
+      const user = document.getElementById("regUser").value;
+      const pass = document.getElementById("regPass").value;
+
+      if(user && pass) {
+        localStorage.setItem(user, pass);
+        alert("Registration successful!");
+      } else {
+        alert("Please fill in both fields.");
+      }
+    }
+
+    function login() {
+      const user = document.getElementById("loginUser").value;
+      const pass = document.getElementById("loginPass").value;
+
+      const storedPass = localStorage.getItem(user);
+
+      if(storedPass && storedPass === pass) {
+        document.getElementById("authBox").style.display = "none";
+        document.getElementById("securePage").style.display = "block";
+      } else {
+        alert("Invalid credentials.");
+      }
+    }
+
+    function logout() {
+      document.getElementById("securePage").style.display = "none";
+      document.getElementById("authBox").style.display = "block";
+    }
+  </script>
+</body>
+</html>
